@@ -3,12 +3,10 @@ import { firstValueFrom } from 'rxjs';
 import { Organization } from '../domain/model/organization.entity';
 import { User } from '../domain/model/user.entity';
 import { IamApi } from '../infrastructure/iam-api';
-import { TOKEN_STORAGE_KEY } from '../infrastructure/iam.interceptor';
+import { TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../infrastructure/iam.interceptor';
 import { SignUpRequest } from '../infrastructure/iam.resources';
 import { OrganizationAssembler } from '../infrastructure/organization.assembler';
 import { UserAssembler } from '../infrastructure/user.assembler';
-
-const USER_STORAGE_KEY = 'kidtrack.user';
 
 /**
  * Signal store for the IAM bounded context: session state and the active user's role.
