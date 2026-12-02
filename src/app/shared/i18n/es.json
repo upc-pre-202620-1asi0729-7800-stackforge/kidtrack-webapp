@@ -136,6 +136,7 @@
     },
     "errors": {
       "invalid-credentials":       "Correo o contraseña inválidos.",
+      "session-expired":           "Tu sesión expiró. Inicia sesión nuevamente para continuar.",
       "not-admin":                 "Esta cuenta no tiene privilegios de administrador.",
       "use-admin-tab":             "Esta cuenta es de administrador. Usa la pestaña Administrador.",
       "password-mismatch":         "Las contraseñas no coinciden.",
