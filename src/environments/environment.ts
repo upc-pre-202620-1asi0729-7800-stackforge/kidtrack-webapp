@@ -23,8 +23,8 @@ export const environment = {
   authorizedPersonsEndpointPath: '/authorized-persons',
   handoversEndpointPath: '/handovers',
 
-  // OpenRouteService — https://openrouteservice.org
-  orsBaseUrl: 'https://api.openrouteservice.org',
+  // OpenRouteService (HeiGIT) — api.openrouteservice.org was retired on 2026-11-24
+  orsBaseUrl: 'https://api.heigit.org/openrouteservice',
   orsApiKey: 'YOUR_OPENROUTESERVICE_API_KEY',
 
   // PayPal sandbox (checkout)
