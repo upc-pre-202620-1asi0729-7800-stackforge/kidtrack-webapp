@@ -8,6 +8,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../../../shared/i18n/translation.service';
 import { IamStore } from '../../../application/iam.store';
+import { SESSION_EXPIRED_PARAM } from '../../../infrastructure/iam.interceptor';
 
 type SignInMode = 'user' | 'admin';
 
@@ -34,9 +35,12 @@ export class SignIn {
   protected email = '';
   protected password = '';
   protected readonly errorMessage = signal('');
+  /** True when the user was sent here because the API rejected an expired session. */
+  protected readonly sessionExpired = signal(this.route.snapshot.queryParamMap.get(SESSION_EXPIRED_PARAM) === 'true');
 
   protected async submit(): Promise<void> {
     this.errorMessage.set('');
+    this.sessionExpired.set(false);
     const user = await this.store.signIn(this.email, this.password);
     if (!user) {
       this.errorMessage.set(this.i18n.t('identity-and-access-management.errors.invalid-credentials'));

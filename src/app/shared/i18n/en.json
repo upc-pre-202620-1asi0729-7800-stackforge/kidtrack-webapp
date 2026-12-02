@@ -136,6 +136,7 @@
     },
     "errors": {
       "invalid-credentials":       "Invalid email or password.",
+      "session-expired":           "Your session has expired. Please sign in again to continue.",
       "not-admin":                 "This account does not have administrator privileges.",
       "use-admin-tab":             "This is an administrator account. Use the Administrator tab.",
       "password-mismatch":         "Passwords do not match.",

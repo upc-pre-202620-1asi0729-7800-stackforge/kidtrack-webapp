@@ -52,3 +52,10 @@
   color: var(--muted);
 }
 .link-btn { --mat-button-text-label-text-color: #E07A2B; }
+
+.session-expired-msg {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 0.9rem; border-radius: 8px;
+  background: #fff7ed; border: 1px solid #fed7aa;
+  color: #9a3412; font-size: 0.88rem; line-height: 1.4;
+}

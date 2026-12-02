@@ -30,7 +30,9 @@
       <div class="cal-nav">
         <button class="cal-nav-btn" (click)="prevMonth()"><i class="pi pi-chevron-left"></i></button>
         <span class="cal-month-label">{{ monthNames[viewMonth()] }} {{ viewYear() }}</span>
-        <button class="cal-nav-btn" [disabled]="!canGoNext()" (click)="nextMonth()"><i class="pi pi-chevron-right"></i></button>
+        <button class="cal-nav-btn" [disabled]="!canGoNext()" (click)="nextMonth()"
+                [attr.title]="canGoNext() ? 'Mes siguiente' : 'Aún no hay registros de meses futuros'"
+                [attr.aria-label]="canGoNext() ? 'Mes siguiente' : 'Aún no hay registros de meses futuros'"><i class="pi pi-chevron-right"></i></button>
       </div>
 
       <div class="cal-grid">
@@ -42,6 +44,11 @@
                [class.today]="d && isToday(d)"
                [class.selected]="d && d === selectedDay()"
                [class.hasData]="d && hasData(d)"
+               [class.unavailable]="d && !hasData(d)"
+               [class.weekend]="d && unavailableReason(d) === 'WEEKEND'"
+               [class.future]="d && unavailableReason(d) === 'FUTURE'"
+               [attr.title]="d ? dayLabel(d) : null"
+               [attr.aria-label]="d ? dayLabel(d) : null"
                (click)="selectDay(d)">
             @if (d) {
               <span class="cal-day-num">{{ d }}</span>
@@ -59,7 +66,12 @@
         <span class="leg-item"><span class="leg-dot" style="background:#22c55e"></span>Presente</span>
         <span class="leg-item"><span class="leg-dot" style="background:#f59e0b"></span>Tarde</span>
         <span class="leg-item"><span class="leg-dot" style="background:#DE4A26"></span>Ausente</span>
+        <span class="leg-item"><span class="leg-box weekend"></span>Fin de semana (sin servicio)</span>
+        <span class="leg-item"><span class="leg-box future"></span>Día futuro (sin registro aún)</span>
       </div>
+      @if (!canGoNext()) {
+        <p class="cal-hint"><i class="pi pi-info-circle"></i> Solo puedes consultar hasta el mes actual. Los días en gris no tienen viajes registrados; selecciónalos para ver el motivo.</p>
+      }
     </div>
 
     <!-- Day detail -->
@@ -67,10 +79,10 @@
       <h3 class="detail-title"><i class="pi pi-list-check mr-2"></i>{{ selectedTitle() }}</h3>
 
       @if (selectedRecords().length === 0) {
-        <div class="detail-empty">
-          <i class="pi pi-calendar-times detail-empty-icon"></i>
-          <p>Sin registros para este día</p>
-          <span>(fin de semana o día sin datos)</span>
+        <div class="detail-empty" role="status">
+          <i class="pi pi-info-circle detail-empty-icon"></i>
+          <p>{{ emptyMessage().title }}</p>
+          <span>{{ emptyMessage().detail }}</span>
         </div>
       } @else {
         <div class="detail-list">

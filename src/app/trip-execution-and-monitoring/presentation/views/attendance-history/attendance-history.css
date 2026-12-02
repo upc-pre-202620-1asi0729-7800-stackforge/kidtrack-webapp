@@ -94,6 +94,12 @@
 }
 .cal-cell:not(.empty):hover { background: #f1f5f9; }
 .cal-cell.empty { cursor: default; }
+.cal-cell.unavailable .cal-day-num { color: #9ca3af; }
+.cal-cell.weekend {
+  background: repeating-linear-gradient(135deg, #f8fafc 0 4px, #eef2f7 4px 8px);
+}
+.cal-cell.future { background: #f8fafc; border: 1px dashed #d1d5db; }
+.cal-cell.unavailable.selected .cal-day-num { color: #fff; }
 .cal-cell.today { background: #eff6ff; }
 .cal-cell.today .cal-day-num { color: #2563eb; font-weight: 800; }
 .cal-cell.selected { background: var(--navy); }
@@ -116,6 +122,15 @@
   font-size: 0.72rem; color: var(--muted);
 }
 .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+.leg-box { width: 12px; height: 12px; border-radius: 3px; }
+.leg-box.weekend { background: repeating-linear-gradient(135deg, #f8fafc 0 3px, #dfe5ee 3px 6px); border: 1px solid #e5e7eb; }
+.leg-box.future { background: #f8fafc; border: 1px dashed #9ca3af; }
+.cal-hint {
+  display: flex; align-items: flex-start; gap: 0.4rem;
+  margin: 0.75rem 0 0; padding: 0.6rem 0.75rem;
+  background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px;
+  color: #9a3412; font-size: 0.78rem; line-height: 1.4;
+}
 
 /* ── Detail card ─────────────────────────────────────────────── */
 .detail-card {
@@ -136,9 +151,9 @@
   justify-content: center; gap: 0.4rem;
   padding: 2.5rem 1rem; text-align: center;
 }
-.detail-empty-icon { font-size: 2.5rem; color: #cbd5e1; }
-.detail-empty p { color: var(--muted); font-size: 0.9rem; margin: 0; }
-.detail-empty span { color: #cbd5e1; font-size: 0.78rem; }
+.detail-empty-icon { font-size: 2.5rem; color: var(--orange, #E07A2B); }
+.detail-empty p { color: var(--dark); font-size: 0.95rem; font-weight: 700; margin: 0; }
+.detail-empty span { color: var(--muted); font-size: 0.85rem; max-width: 320px; }
 
 .detail-list { display: flex; flex-direction: column; gap: 0.75rem; }
 .detail-row {
