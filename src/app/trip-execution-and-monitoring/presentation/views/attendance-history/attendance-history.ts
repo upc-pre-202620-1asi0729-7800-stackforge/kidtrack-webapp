@@ -4,6 +4,15 @@ import { StakeholderStore } from '../../../../stakeholder-and-asset-management/a
 
 type AttendanceStatus = 'PRESENT' | 'LATE' | 'ABSENT';
 
+/** Why a calendar day has no attendance records. */
+type UnavailableReason = 'WEEKEND' | 'FUTURE' | 'NO_DATA';
+
+const UNAVAILABLE_MESSAGE: Record<UnavailableReason, { title: string; detail: string }> = {
+  WEEKEND: { title: 'Fin de semana: no hay servicio de movilidad', detail: 'Los viajes se registran solo de lunes a viernes.' },
+  FUTURE: { title: 'Este día aún no ocurre', detail: 'La asistencia se registra cuando el conductor marca el abordaje durante el viaje.' },
+  NO_DATA: { title: 'No hubo viajes registrados este día', detail: 'Puede tratarse de un feriado o de un día sin ruta programada.' },
+};
+
 interface AttendanceRecord {
   childId: string;
   childName: string;
@@ -129,6 +138,29 @@ export class AttendanceHistory implements OnInit {
   protected isToday(d: number): boolean {
     return d === this.today.getDate() && this.viewMonth() === this.today.getMonth() && this.viewYear() === this.today.getFullYear();
   }
+
+  /** Reason why a day has no records, or null when the day has attendance. */
+  protected unavailableReason(d: number): UnavailableReason | null {
+    if (this.hasData(d)) return null;
+    const date = new Date(this.viewYear(), this.viewMonth(), d);
+    const dow = date.getDay();
+    if (dow === 0 || dow === 6) return 'WEEKEND';
+    if (date > this.today) return 'FUTURE';
+    return 'NO_DATA';
+  }
+
+  /** Tooltip / accessible label for each calendar day. */
+  protected dayLabel(d: number): string {
+    const reason = this.unavailableReason(d);
+    return reason ? `${d}: ${UNAVAILABLE_MESSAGE[reason].title}` : `${d}: ver asistencia del día`;
+  }
+
+  /** Explicit message shown in the detail card when the selected day has no records. */
+  protected readonly emptyMessage = computed(() => {
+    const day = this.selectedDay();
+    const reason = day ? this.unavailableReason(day) : null;
+    return UNAVAILABLE_MESSAGE[reason ?? 'NO_DATA'];
+  });
 
   protected selectedTitle(): string {
     const day = this.selectedDay();
